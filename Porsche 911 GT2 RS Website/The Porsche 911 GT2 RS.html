@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>The Porsche 911 GT2 RS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <!-- Aguero Luxury Font (local or CDN) -->
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/aguero" />
+    <style>
+        body {
+            background: linear-gradient(120deg, #181818 0%, #232526 100%);
+            background-size: 200% 200%;
+            animation: bg-move 18s ease-in-out infinite alternate;
+            color: #f5f5f5;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 19px;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        @keyframes bg-move {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        header {
+            background: rgba(30, 30, 30, 0.98);
+            padding: 70px 0 38px 0;
+            text-align: center;
+            border-bottom: 3px solid #FFD700;
+            box-shadow: 0 6px 32px rgba(0, 0, 0, 0.35);
+            border-radius: 0 0 24px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -14px;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.13) 0%, transparent 80%);
+            z-index: 0;
+            pointer-events: none;
+            animation: header-glow 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes header-glow {
+            0% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: #FFD700;
+            font-size: 54px;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            margin: 0;
+            text-shadow: 0 2px 32px #000, 0 1px 0 #FFD70055;
+            position: relative;
+            z-index: 1;
+            animation: fadein-down 1.2s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        @keyframes fadein-down {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        main {
+            max-width: 900px;
+            margin: 48px auto;
+            padding: 0 22px;
+            animation: fadein 1.3s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        @keyframes fadein {
+            from {
+                opacity: 0;
+                transform: translateY(32px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .intro {
+            color: #f5f5f5;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 0.01em;
+            text-shadow: 0 2px 16px #00000033;
+            font-weight: 500;
+            animation: fadein 1.7s 0.2s both;
+        }
+
+        .section-title {
+            color: #FFD700;
+            font-size: 30px;
+            margin: 60px 0 20px 0;
+            text-align: center;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 18px #00000055;
+            cursor: pointer;
+            transition: color 0.2s, text-shadow 0.2s;
+            animation: fadein-up 1.2s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            margin: 0 auto;
+            margin-top: 10px;
+            width: 80px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #FFD700 0%, #fffbe6 50%, #FFD700 100%);
+            opacity: 0.85;
+            animation: gold-bar-move 3s linear infinite alternate;
+        }
+
+        @keyframes gold-bar-move {
+            0% {
+                filter: brightness(1);
+            }
+
+            100% {
+                filter: brightness(1.18);
+            }
+        }
+
+        .section-title:hover,
+        .section-title:focus {
+            color: #fffbe6;
+            text-shadow: 0 2px 28px #FFD700, 0 1px 12px #000;
+        }
+
+        @keyframes fadein-up {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .feature-list {
+            margin: 0 auto 36px auto;
+            max-width: 700px;
+            font-size: 20px;
+            background: rgba(34, 34, 34, 0.92);
+            border-left: 4px solid #FFD700;
+            border-radius: 0 18px 18px 0;
+            padding: 26px 0 26px 32px;
+            box-shadow: 0 2px 18px rgba(0, 0, 0, 0.13);
+            animation: fadein 1.5s 0.3s both;
+        }
+
+        .feature-list b {
+            color: #FFD700;
+        }
+
+        video {
+            display: block;
+            margin: 40px auto 40px auto;
+            border: none;
+            border-radius: 18px;
+            background-color: #111;
+            max-width: 100%;
+            height: 480px;
+            box-shadow: 0 8px 36px rgba(0, 0, 0, 0.28), 0 0px 0px #FFD700;
+            transition: box-shadow 0.4s;
+            animation: fadein 1.5s 0.1s both;
+        }
+
+        video:hover {
+            box-shadow: 0 10px 60px 0 #FFD70033, 0 8px 36px rgba(0, 0, 0, 0.35);
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            color: #f5f5f5;
+            background: rgba(34, 34, 34, 0.92);
+            margin: 40px auto;
+            width: 96%;
+            max-width: 700px;
+            border-radius: 14px;
+            overflow: hidden;
+            font-size: 18px;
+            box-shadow: 0 2px 18px rgba(0, 0, 0, 0.13);
+            animation: fadein 1.5s 0.4s both;
+        }
+
+        th,
+        td {
+            border: none;
+            padding: 15px 22px;
+            text-align: left;
+        }
+
+        th {
+            color: #FFD700;
+            font-size: 20px;
+            font-weight: 700;
+            background: none;
+            border-bottom: 2px solid #FFD700;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) td {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .summary {
+            color: #f5f5f5;
+            font-size: 24px;
+            margin: 60px auto 0 auto;
+            max-width: 700px;
+            text-align: center;
+            letter-spacing: 0.01em;
+            background: rgba(34, 34, 34, 0.92);
+            border-radius: 18px;
+            padding: 32px 32px 28px 32px;
+            box-shadow: 0 2px 18px rgba(0, 0, 0, 0.13);
+            font-weight: 500;
+            animation: fadein 1.7s 0.5s both;
+        }
+
+        .summary b {
+            color: #FFD700;
+        }
+
+        a,
+        a:visited {
+            color: #FFD700;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #fff;
+        }
+
+        section {
+            animation: fadein 1.2s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        @media (max-width: 900px) {
+            main {
+                padding: 0 8px;
+            }
+
+            .feature-list,
+            .summary {
+                font-size: 17px;
+            }
+
+            video {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 17px;
+            }
+
+            .intro,
+            .summary {
+                font-size: 14px;
+            }
+
+            .feature-list {
+                font-size: 12px;
+            }
+
+            video {
+                height: 120px;
+            }
+
+            .summary,
+            .feature-list {
+                padding: 14px 8px 12px 12px;
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>The Porsche 911 GT2 RS</h1>
+    </header>
+    <main>
+        <video autoplay muted loop controls>
+            <source src="p9gr.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="intro">
+            The Porsche 911 GT2 RS is the ultimate expression of the 911 lineage—an icon of performance, engineering, and
+            design. Revered for its speed, precision, and exclusivity, the GT2 RS stands as a benchmark for sports cars
+            worldwide.
+        </div>
+        <section>
+            <div class="section-title" data-target="features-section">Features of the Porsche 911 GT2 RS</div>
+            <section id="features-section"></section>
+            <div class="feature-list">
+                <b>Performance & Engine ⚙️:</b><br>
+                - Twin-turbocharged flat-six engine<br>
+                - Power: Up to 700+ horsepower<br>
+                - Torque: Massive low-end and high-rev response<br>
+                - Acceleration: 0-60 mph in under 3 seconds<br>
+                - Top Speed: Over 200 mph (320+ km/h)<br>
+                <br>
+                <b>Design & Aerodynamics ✨:</b><br>
+                - Aggressive bodywork, large rear wing, wide fenders<br>
+                - Lightweight construction with carbon fiber<br>
+                - Center-lock wheels and high-performance tires<br>
+                <br>
+                <b>Interior & Comfort 🛋️:</b><br>
+                - Lightweight bucket seats, optional racing harnesses<br>
+                - Alcantara, carbon fiber trim, minimalistic design<br>
+                - Advanced infotainment and performance telemetry<br>
+            </div>
+        </section>
+        <section>
+            <div class="section-title" data-target="special-features-section">Special Features & Highlights</div>
+            <section id="special-features-section"></section>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Porsche Dynamic Chassis</td>
+                    <td>Adaptive suspension for optimal handling</td>
+                </tr>
+                <tr>
+                    <td>Porsche Ceramic Composite Brakes (PCCB)</td>
+                    <td>High-performance braking system for superior stopping power</td>
+                </tr>
+                <tr>
+                    <td>Lightweight Construction</td>
+                    <td>Extensive use of carbon fiber and lightweight materials</td>
+                </tr>
+                <tr>
+                    <td>Limited Production</td>
+                    <td>Highly exclusive, making it a collector’s item</td>
+                </tr>
+            </table>
+        </section>
+        <section>
+            <div class="summary">
+                <b>The Porsche 911 GT2 RS</b> <br>combines cutting-edge engineering, breathtaking performance, and iconic design. As the most powerful 911 ever built, it stands as a testament to Porsche’s relentless pursuit of driving perfection and exclusivity.
+            </div>
+        </section>
+    </main>
+    <script>
+            // Optional JavaScript for future enhancements
+            // This script can be used to add interactivity or animations later
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('Porsche 911 GT2 RS page loaded');
+            });
+            // Example: Smooth scroll to sections
+            const sectionTitles = document.querySelectorAll('.section-title');
+            sectionTitles.forEach(title => {
+                title.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+    </script> 
+</body>
+
+</html>
